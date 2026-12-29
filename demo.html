@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Broken demo page</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#fff;color:#10323a}
+.head{background:#0b5563;color:#fff;padding:18px 28px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.head strong{font-size:22px;margin-inline-end:auto}
+nav{display:flex;flex-direction:row-reverse;gap:22px}nav a{color:#fff}
+.head :focus-visible{outline:3px solid #fff;outline-offset:3px}
+main{padding:24px 28px 40px;max-width:560px}
+h1{font-size:30px;line-height:1.1;margin:0 0 18px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:4px}
+.wide{grid-column:1/-1}
+input,select,textarea{font:inherit;min-height:44px;padding:8px 10px;border:1px solid #6b8a90;width:100%;background:#fff;color:inherit}
+button,.fake{font:inherit;font-weight:700;min-height:44px;padding:9px 18px;border:0;background:#0b5563;color:#fff;cursor:pointer;text-align:center}
+.swap{outline:none;background:#d9eaed;color:#10323a}
+.faint:focus{outline:3px solid #dcebed}
+.fake{background:#d9eaed;color:#10323a}
+.gone{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="head"><strong>Island Ferries</strong>
+  <nav><a href="#t">Timetable</a><a href="#f">Fares</a><a href="#h">Help</a></nav>
+</div>
+<main>
+  <a class="gone" href="#old">Old offers</a>
+  <h1>Book a crossing</h1>
+  <form>
+    <label>From<select><option>Harbour pier</option><option>North jetty</option></select></label>
+    <label>To<select class="faint"><option>Seal island</option><option>Lighthouse rock</option></select></label>
+    <button type="button" class="swap">Swap direction</button>
+    <div class="fake" id="fake">Add a bicycle</div>
+    <label class="wide">Notes for the crew<textarea id="notes" rows="2"></textarea></label>
+    <button type="button" tabindex="1">Book now</button>
+    <button type="button"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14M11 4v14" stroke="#fff" stroke-width="3"/></svg></button>
+  </form>
+</main>
+<script src="focus-order.js"></script>
+<script>
+  document.getElementById('fake').onclick = () => {};
+  // The classic trap: an editor that keeps the Tab key for itself.
+  document.getElementById('notes').addEventListener('keydown', e => { if (e.key === 'Tab') e.preventDefault(); });
+  document.querySelector('nav').addEventListener('click', e => e.preventDefault());
+  focusOrder();
+</script>
+</body>
+</html>
